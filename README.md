@@ -18,12 +18,12 @@ members report in to the leader by cross-session message.
 
 1. In tmux, open Claude in the project folder and pick the leader's model with `/model`.
 2. Rename the session to `<color>-leader`, e.g. `/rename red-leader`.
-3. Run `/squad:squad`.
+3. Run `/squad:deploy`.
 
 The skill refuses to start unless the session is named `<color>-leader` and is running
 inside tmux.
 
-Then ask the leader in plain words: "add a helper", "bring in a skeptic", "start an
+Then ask the leader in plain words: "deploy a helper", "bring in a skeptic", "add an
 infra specialist". Add "flavor: …" to give members a voice, e.g. "flavor: talk like the
 stokers of a steam boiler".
 
@@ -36,7 +36,7 @@ Members start in your default permission mode. If that mode prompts, a member ca
 waiting for approval in its own window. To choose another, say so when you add one: "add
 a helper in acceptEdits mode".
 
-To dismiss a member, close its window.
+To recall a member, close its window.
 
 ## Install
 
