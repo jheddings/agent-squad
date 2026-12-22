@@ -4,5 +4,6 @@
   "description": "Start a color-named squad of Claude Code agents in tmux windows: a leader, numbered Sonnet generalists, and named specialists.",
   "author": {
     "name": "jheddings"
-  }
+  },
+  "license": "MIT"
 }
