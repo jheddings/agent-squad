@@ -14,6 +14,11 @@ its leader, the agent you work with, and grows only when you ask:
 Each member is a window in the leader's tmux session, named after the member. New
 members report in to the leader by cross-session message.
 
+## Requirements
+
+- [tmux](https://github.com/tmux/tmux): each member runs in its own window.
+- [jq](https://jqlang.org/): the skill uses it to check the session's name.
+
 ## Starting a squad
 
 1. In tmux, open Claude in the project folder and pick the leader's model with `/model`.
