@@ -52,15 +52,18 @@ tmux rename-window -t "$TMUX_PANE" <color>-leader
 **3. Take the role.** Read `roles/leader.md` and act on it from now on, replacing
 `{{color}}` with the color.
 
-**4. Report.** Tell the user the `<color>` squad is up with no members yet, and how to
-add one. Add nobody until they ask.
+**4. Report or add.** If the user's request already names members ("start a squad with a
+helper and a skeptic"), go straight to Add a member for them. Otherwise tell the user
+the `<color>` squad is up with no members yet, and how to add one. Add nobody they
+haven't asked for.
 
 ## Add a member
 
 Only when the user asks. If this session hasn't started a squad yet, run Start first; it
-carries the name check.
+carries the name check. For several members at once, settle every name in step 1, then
+do steps 2 and 3 for each.
 
-**1. Pick the role and name.**
+**1. Pick the roles and names.**
 
 | The user asks for                            | Role file       | Name                                                      |
 | -------------------------------------------- | --------------- | --------------------------------------------------------- |
@@ -69,7 +72,7 @@ carries the name check.
 | any other specialty (infra, security, docs…) | `specialist.md` | `<color>-<specialty>`, lowercase, hyphenated              |
 
 List the window names in this tmux session. Run this by itself and read the result
-before you settle the name, read a role file or create anything:
+before you settle any name, write a brief or create anything:
 
 ```sh
 tmux list-windows -t "$TMUX_PANE" -F '#{window_name}'
@@ -78,47 +81,68 @@ tmux list-windows -t "$TMUX_PANE" -F '#{window_name}'
 If a specialist's name is already a window, stop and ask the user what they want (a
 second one, a different name, or the existing one) before creating anything.
 
-**2. Write the brief.** Copy the role file and replace:
-
-| Placeholder  | Value                                                                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `{{color}}`  | the color                                                                                                                                        |
-| `{{name}}`   | the new member's name                                                                                                                            |
-| `{{leader}}` | `<color>-leader`                                                                                                                                 |
-| `{{folder}}` | this session's working folder                                                                                                                    |
-| `{{focus}}`  | specialist only: one paragraph, written by you from the user's request — what this specialty owns, what it watches for, what it leaves to others |
-| `{{flavor}}` | the user's flavor line, verbatim, if they gave one ("flavor: …"); otherwise empty                                                                |
-
-Make a temp folder for it:
+**2. Write the details.** The role file goes to the member as it is; don't copy or edit
+it. You write only what's particular to this member. Make one temp folder for the batch:
 
 ```sh
-mktemp -d -t squad-<name>
+mktemp -d -t squad-<color>
 ```
 
-Then write the brief to `brief.md` in that folder with the Write tool. Never inline the
-text into a shell command: quotes, `$` and backticks would be mangled.
+With the Write tool, write `<name>.md` there. Never inline the text into a shell
+command: quotes, `$` and backticks would be mangled.
+
+```markdown
+- Name: <name>
+- Squad: <color>
+- Leader: <color>-leader
+- Folder: <this session's working folder>
+- Focus: <specialist only>
+- Flavor: <only if the user gave one>
+```
+
+- **Focus** is one paragraph, written by you from the user's request: what this
+  specialty owns, what it watches for, what it leaves to others.
+- **Flavor** is the user's flavor line ("flavor: …"), verbatim.
+
+Leave out the lines that don't apply.
 
 **3. Launch.** Open a window in this session, in this folder, and type the command into
 its shell. Typing into the shell matters: direnv sets the right Claude config for the
-folder, and tmux sees `claude` as the pane's command.
+folder, and tmux sees `claude` as the pane's command. The shell joins the role file and
+the details into one brief.
 
 ```sh
 SESSION=$(tmux display -p -t "$TMUX_PANE" '#{session_id}')
-NAME=<name>; BRIEF=<brief file>
+NAME=<name>; ROLE=<role file, full path>; DETAILS=<details file, full path>
 tmux new-window -d -t "$SESSION:" -n "$NAME" -c "$PWD"
-tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model sonnet \"\$(cat $BRIEF)\"" Enter
+tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model sonnet \"\$(cat '$ROLE' '$DETAILS')\"" Enter
 ```
 
-**4. Confirm.** After a few seconds, the window's command should be `claude`:
+Members use the user's default permission mode, whatever mode this session is in. If the
+user asks for another, add `--permission-mode <mode>` after `--model sonnet`
+(`claude --help` lists the modes). Never choose one yourself, and use
+`bypassPermissions` only when the user names it.
+
+**4. Confirm.** After a few seconds, each new window's command should be `claude`:
 
 ```sh
 tmux list-windows -t "$TMUX_PANE" -F '#{window_name} #{pane_current_command}'
 ```
 
-Tell the user who joined. The member reports in by message when it has oriented; that
-check-in is the sign it's ready for work. If the window shows `zsh` instead of `claude`,
-capture the pane (`tmux capture-pane -p -t "$SESSION:=$NAME"`) and tell the user what it
-says.
+That proves only that the process started. Tell the user who launched, and that a member
+in a prompting mode can stop and wait for approval in its own window.
+
+The member's check-in message is the sign it's ready for work. Run `sleep 300` in the
+background; when it ends, look at the window of anyone who hasn't checked in. Look right
+away if a window shows a shell instead of `claude`:
+
+```sh
+tmux capture-pane -p -t "$(tmux display -p -t "$TMUX_PANE" '#{session_id}'):=<name>"
+```
+
+Tell the user what it shows: a trust or permission prompt, an error, or still working.
+Don't answer prompts for them, launch a replacement, or assign work to a member that
+hasn't checked in.
 
 ## Dismissing
 

@@ -27,6 +27,15 @@ Then ask the leader in plain words: "add a helper", "bring in a skeptic", "start
 infra specialist". Add "flavor: …" to give members a voice, e.g. "flavor: talk like the
 stokers of a steam boiler".
 
+You can also do it in one go: "start a squad with two helpers and a skeptic".
+
+In a git repo, members make their changes in their own worktrees, so they can work on
+different branches at once.
+
+Members start in your default permission mode. If that mode prompts, a member can sit
+waiting for approval in its own window. To choose another, say so when you add one: "add
+a helper in acceptEdits mode".
+
 To dismiss a member, close its window.
 
 ## Install
