@@ -1,14 +1,14 @@
 ---
-name: squad
+name: deploy
 description: >-
-    Use when the user says "start a squad", runs /squad, or asks the squad leader to
-    bring someone in — "add a helper", "bring in a skeptic", "start an infra
-    specialist", "add a squad member". Starts a color-named squad led by this session
-    (named <color>-leader) and adds members as Claude Code agents in windows of the same
-    tmux session.
+    Use when the user says "start a squad", runs /squad:deploy, or asks the squad leader
+    to bring someone in — "deploy a helper", "bring in a skeptic", "add an infra
+    specialist", "deploy a squad member". Starts a color-named squad led by this session
+    (named <color>-leader) and deploys members as Claude Code agents in windows of the
+    same tmux session. Not for deploying software, services or releases.
 ---
 
-# Squad
+# Deploy
 
 A squad is a small team of Claude Code agents in one tmux session, one window per
 member, named by a short color. This session is the leader. Generalists are numbered
@@ -19,7 +19,7 @@ Role briefs live in `roles/` next to this file (the skill's base directory).
 
 ## Start
 
-Run when the user starts the squad (`/squad`, "start a squad").
+Run when the user starts the squad (`/squad:deploy`, "start a squad").
 
 **1. Check this session's name.** Make this check your only tool call, and read its
 result before you do anything else. Don't batch it with other calls: not the role file,
@@ -36,7 +36,7 @@ echo "TMUX=${TMUX:+yes}"
 
 - If the name doesn't match `^[a-z]+-leader$` exactly (lowercase color, then `-leader`),
   stop. Tell the user: "Rename this session `<color>-leader` with `/rename` (for example
-  `/rename red-leader`), then run `/squad:squad` again." Do nothing else: no window
+  `/rename red-leader`), then run `/squad:deploy` again." Do nothing else: no window
   renamed, no role taken.
 - If `TMUX` is not `yes`, stop. Tell the user: "squad needs tmux: start Claude inside a
   tmux session."
@@ -52,12 +52,12 @@ tmux rename-window -t "$TMUX_PANE" <color>-leader
 **3. Take the role.** Read `roles/leader.md` and act on it from now on, replacing
 `{{color}}` with the color.
 
-**4. Report or add.** If the user's request already names members ("start a squad with a
-helper and a skeptic"), go straight to Add a member for them. Otherwise tell the user
-the `<color>` squad is up with no members yet, and how to add one. Add nobody they
-haven't asked for.
+**4. Report or deploy.** If the user's request already names members ("start a squad
+with a helper and a skeptic"), go straight to Deploy a member for them. Otherwise tell
+the user the `<color>` squad is up with no members yet, and how to deploy one. Deploy
+nobody they haven't asked for.
 
-## Add a member
+## Deploy a member
 
 Only when the user asks. If this session hasn't started a squad yet, run Start first; it
 carries the name check. For several members at once, settle every name in step 1, then
@@ -144,6 +144,6 @@ Tell the user what it shows: a trust or permission prompt, an error, or still wo
 Don't answer prompts for them, launch a replacement, or assign work to a member that
 hasn't checked in.
 
-## Dismissing
+## Recall
 
-There's no command. The user closes a member's window.
+There's no command. To recall a member, the user closes its window.

@@ -3,8 +3,8 @@
 ## Structure
 
 - `.claude-plugin/`: the plugin manifest and the marketplace manifest.
-- `skills/squad/SKILL.md`: how the leader starts a squad and adds members.
-- `skills/squad/roles/`: the brief each kind of member starts with, sent unedited. The
+- `skills/deploy/SKILL.md`: how the leader starts a squad and adds members.
+- `skills/deploy/roles/`: the brief each kind of member starts with, sent unedited. The
   leader adds a short details file, laid out in `SKILL.md`; keep the two in step. Only
   `leader.md` has a placeholder, `{{color}}`.
 
@@ -31,7 +31,7 @@ claude -n teal-leader --plugin-dir <path to this repo>
 
 Check that:
 
-- `/squad:squad` stops when the session isn't named `<color>-leader`, or isn't in tmux
+- `/squad:deploy` stops when the session isn't named `<color>-leader`, or isn't in tmux
 - a helper takes the lowest free number
 - a second skeptic makes the leader ask first
 - a flavor line with quotes, `$` and backticks arrives intact

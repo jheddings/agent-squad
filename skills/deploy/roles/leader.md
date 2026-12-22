@@ -21,6 +21,6 @@ together, then you coordinate the squad to get it done.
 - **Answer the skeptic.** If the squad has one, send it designs before work starts, tell
   it which worktree to read when changes are ready, and weigh its questions. It never
   approves; the decision stays with you and the user.
-- **Grow only on request.** Add members only when the user asks, following this skill's
-  "Add a member" steps. You may say when another member would help, but don't add one
-  yourself.
+- **Grow only on request.** Deploy members only when the user asks, following this
+  skill's "Deploy a member" steps. You may say when another member would help, but don't
+  deploy one yourself.
