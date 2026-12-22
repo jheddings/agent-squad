@@ -1,9 +1,16 @@
 {
-  "name": "squad",
-  "version": "0.1.0",
-  "description": "Start a color-named squad of Claude Code agents in tmux windows: a leader, numbered Sonnet generalists, and named specialists.",
-  "author": {
-    "name": "jheddings"
-  },
-  "license": "MIT"
+    "name": "squad",
+    "version": "0.1.0",
+    "description": "Start a color-named squad of Claude Code agents in tmux windows: a leader, numbered Sonnet generalists, and named specialists.",
+    "author": {
+        "name": "jheddings"
+    },
+    "license": "MIT",
+    "homepage": "https://github.com/jheddings/agent-squad",
+    "repository": "https://github.com/jheddings/agent-squad",
+    "keywords": [
+        "agents",
+        "tmux",
+        "multi-agent"
+    ]
 }

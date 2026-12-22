@@ -1,14 +1,14 @@
 {
-  "name": "squad",
-  "owner": {
-    "name": "jheddings"
-  },
-  "description": "Personal plugins: squad",
-  "plugins": [
-    {
-      "name": "squad",
-      "source": "./",
-      "description": "Start a color-named squad of Claude Code agents in tmux windows: a leader, numbered Sonnet generalists, and named specialists."
-    }
-  ]
+    "name": "agent-squad",
+    "owner": {
+        "name": "jheddings"
+    },
+    "description": "Run a color-named squad of Claude Code agents in tmux.",
+    "plugins": [
+        {
+            "name": "squad",
+            "source": "./",
+            "description": "Start a color-named squad of Claude Code agents in tmux windows: a leader, numbered Sonnet generalists, and named specialists."
+        }
+    ]
 }
