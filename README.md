@@ -1,0 +1,43 @@
+# squad
+
+A Claude Code plugin for running a small team of agents in one tmux session.
+
+A **squad** is named by a short color — `red`, `gold`, `blue`, `green`. It
+starts with its leader, the agent you work with, and grows only when you ask:
+
+| Member | Name | Model |
+| --- | --- | --- |
+| Leader | `red-leader` | whatever you set with `/model` |
+| Generalist | `red-1`, `red-2`, … (lowest free number) | Sonnet |
+| Specialist | `red-skeptic`, `red-infra`, … | Sonnet |
+
+Each member is a window in the leader's tmux session, named after the member.
+New members report in to the leader by cross-session message.
+
+## Starting a squad
+
+1. In tmux, open Claude in the project folder and pick the leader's model with
+   `/model`.
+2. Rename the session to `<color>-leader`, e.g. `/rename red-leader`.
+3. Run `/squad`.
+
+The skill refuses to start unless the session is named `<color>-leader` and is
+running inside tmux.
+
+Then ask the leader in plain words: "add a helper", "bring in a skeptic",
+"start an infra specialist". Add "flavor: …" to give members a voice, e.g.
+"flavor: talk like the stokers of a steam boiler".
+
+To dismiss a member, close its window.
+
+## Install
+
+The repo is its own marketplace. Install it in each Claude config dir you use:
+
+```sh
+claude plugin marketplace add ~/Projects/personal/squad
+claude plugin install squad@squad
+```
+
+For another config dir, prefix both commands with
+`CLAUDE_CONFIG_DIR=<dir>`.
