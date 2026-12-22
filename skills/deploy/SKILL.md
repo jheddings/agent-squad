@@ -1,16 +1,17 @@
 ---
 name: deploy
 description: >-
-    Use when the user says "start a squad", runs /squad:deploy, or asks the squad leader
-    to bring someone in — "deploy a helper", "bring in a skeptic", "add an infra
-    specialist", "deploy a squad member". Starts a color-named squad led by this session
-    (named <color>-leader) and deploys members as Claude Code agents in windows of the
-    same tmux session. Not for deploying software, services or releases.
+    Use when the user says "start a squadron" or "start a squad", runs /squadron:deploy,
+    or asks the squadron leader to bring someone in — "deploy a helper", "bring in a
+    skeptic", "add an infra specialist", "deploy a squadron member". Starts a
+    color-named squadron led by this session (named <color>-leader) and deploys members
+    as Claude Code agents in windows of the same tmux session. Not for deploying
+    software, services or releases.
 ---
 
 # Deploy
 
-A squad is a small team of Claude Code agents in one tmux session, one window per
+A squadron is a small team of Claude Code agents in one tmux session, one window per
 member, named by a short color. This session is the leader. Generalists are numbered
 (`red-1`, `red-2`), specialists carry their specialty (`red-skeptic`, `red-infra`), and
 every member runs on Sonnet. Members report in to the leader by cross-session message.
@@ -19,7 +20,7 @@ Role briefs live in `roles/` next to this file (the skill's base directory).
 
 ## Start
 
-Run when the user starts the squad (`/squad:deploy`, "start a squad").
+Run when the user starts the squadron (`/squadron:deploy`, "start a squadron").
 
 **1. Check this session's name.** Make this check your only tool call, and read its
 result before you do anything else. Don't batch it with other calls: not the role file,
@@ -36,10 +37,10 @@ echo "TMUX=${TMUX:+yes}"
 
 - If the name doesn't match `^[a-z]+-leader$` exactly (lowercase color, then `-leader`),
   stop. Tell the user: "Rename this session `<color>-leader` with `/rename` (for example
-  `/rename red-leader`), then run `/squad:deploy` again." Do nothing else: no window
+  `/rename red-leader`), then run `/squadron:deploy` again." Do nothing else: no window
   renamed, no role taken.
-- If `TMUX` is not `yes`, stop. Tell the user: "squad needs tmux: start Claude inside a
-  tmux session."
+- If `TMUX` is not `yes`, stop. Tell the user: "squadron needs tmux: start Claude inside
+  a tmux session."
 
 The color is the name without `-leader`.
 
@@ -52,16 +53,16 @@ tmux rename-window -t "$TMUX_PANE" <color>-leader
 **3. Take the role.** Read `roles/leader.md` and act on it from now on, replacing
 `{{color}}` with the color.
 
-**4. Report or deploy.** If the user's request already names members ("start a squad
+**4. Report or deploy.** If the user's request already names members ("start a squadron
 with a helper and a skeptic"), go straight to Deploy a member for them. Otherwise tell
-the user the `<color>` squad is up with no members yet, and how to deploy one. Deploy
+the user the `<color>` squadron is up with no members yet, and how to deploy one. Deploy
 nobody they haven't asked for.
 
 ## Deploy a member
 
-Only when the user asks. If this session hasn't started a squad yet, run Start first; it
-carries the name check. For several members at once, settle every name in step 1, then
-do steps 2 and 3 for each.
+Only when the user asks. If this session hasn't started a squadron yet, run Start first;
+it carries the name check. For several members at once, settle every name in step 1,
+then do steps 2 and 3 for each.
 
 **1. Pick the roles and names.**
 
@@ -85,7 +86,7 @@ second one, a different name, or the existing one) before creating anything.
 it. You write only what's particular to this member. Make one temp folder for the batch:
 
 ```sh
-mktemp -d -t squad-<color>
+mktemp -d -t squadron-<color>
 ```
 
 With the Write tool, write `<name>.md` there. Never inline the text into a shell
@@ -93,7 +94,7 @@ command: quotes, `$` and backticks would be mangled.
 
 ```markdown
 - Name: <name>
-- Squad: <color>
+- Squadron: <color>
 - Leader: <color>-leader
 - Folder: <this session's working folder>
 - Focus: <specialist only>

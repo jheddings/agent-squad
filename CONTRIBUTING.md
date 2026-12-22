@@ -3,7 +3,7 @@
 ## Structure
 
 - `.claude-plugin/`: the plugin manifest and the marketplace manifest.
-- `skills/deploy/SKILL.md`: how the leader starts a squad and adds members.
+- `skills/deploy/SKILL.md`: how the leader starts a squadron and adds members.
 - `skills/deploy/roles/`: the brief each kind of member starts with, sent unedited. The
   leader adds a short details file, laid out in `SKILL.md`; keep the two in step. Only
   `leader.md` has a placeholder, `{{color}}`.
@@ -25,25 +25,26 @@
 separate tmux server so your own sessions are untouched:
 
 ```sh
-tmux -L squadtest new-session -s test
+tmux -L squadrontest new-session -s test
 claude -n teal-leader --plugin-dir <path to this repo>
 ```
 
 Check that:
 
-- `/squad:deploy` stops when the session isn't named `<color>-leader`, or isn't in tmux
+- `/squadron:deploy` stops when the session isn't named `<color>-leader`, or isn't in
+  tmux
 - a helper takes the lowest free number
 - a second skeptic makes the leader ask first
 - a flavor line with quotes, `$` and backticks arrives intact
 - each new member checks in with the leader
-- "start a squad with a helper and a skeptic" adds both from the one request
+- "start a squadron with a helper and a skeptic" adds both from the one request
 - a requested permission mode reaches the member, and none is passed otherwise
 - a member stuck on a prompt is reported to you, not answered or relaunched
 - two members given changes on different branches each use their own worktree
 
-Members are real agents. Finish with `tmux -L squadtest kill-server`.
+Members are real agents. Finish with `tmux -L squadrontest kill-server`.
 
 ## Commits
 
 Use [Conventional Commits](https://www.conventionalcommits.org/), for example
-`fix(squad): …`.
+`fix(squadron): …`.
