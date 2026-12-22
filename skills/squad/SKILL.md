@@ -1,6 +1,6 @@
 ---
 name: squad
-description: Use when Jason says "start a squad", runs /squad, or asks the squad leader to bring someone in — "add a helper", "bring in a skeptic", "start an infra specialist", "add a squad member". Starts a color-named squad led by this session (named <color>-leader) and adds members as Claude Code agents in windows of the same tmux session.
+description: Use when the user says "start a squad", runs /squad, or asks the squad leader to bring someone in — "add a helper", "bring in a skeptic", "start an infra specialist", "add a squad member". Starts a color-named squad led by this session (named <color>-leader) and adds members as Claude Code agents in windows of the same tmux session.
 ---
 
 # Squad
@@ -15,10 +15,12 @@ Role briefs live in `roles/` next to this file (the skill's base directory).
 
 ## Start
 
-Run when Jason starts the squad (`/squad`, "start a squad").
+Run when the user starts the squad (`/squad`, "start a squad").
 
-**1. Check this session's name.** Find this session's record and read its
-name:
+**1. Check this session's name.** Make this check your only tool call, and
+read its result before you do anything else. Don't batch it with other calls:
+not the role file, not project files. If the check fails, nothing after it may
+have run.
 
 ```sh
 p=$$; while [ "$p" -gt 1 ]; do
@@ -30,10 +32,10 @@ echo "TMUX=${TMUX:+yes}"
 ```
 
 - If the name doesn't match `^[a-z]+-leader$` exactly (lowercase color, then
-  `-leader`), stop. Tell Jason: "Rename this session `<color>-leader` with
+  `-leader`), stop. Tell the user: "Rename this session `<color>-leader` with
   `/rename` (for example `/rename red-leader`), then run `/squad` again." Do
   nothing else: no window renamed, no role taken.
-- If `TMUX` is not `yes`, stop. Tell Jason: "squad needs tmux: start Claude
+- If `TMUX` is not `yes`, stop. Tell the user: "squad needs tmux: start Claude
   inside a tmux session."
 
 The color is the name without `-leader`.
@@ -47,29 +49,30 @@ tmux rename-window -t "$TMUX_PANE" <color>-leader
 **3. Take the role.** Read `roles/leader.md` and act on it from now on,
 replacing `{{color}}` with the color.
 
-**4. Report.** Tell Jason the `<color>` squad is up with no members yet, and
-how to add one. Add nobody until he asks.
+**4. Report.** Tell the user the `<color>` squad is up with no members yet,
+and how to add one. Add nobody until they ask.
 
 ## Add a member
 
-Only when Jason asks. If this session hasn't started a squad yet, run Start
+Only when the user asks. If this session hasn't started a squad yet, run Start
 first; it carries the name check.
 
 **1. Pick the role and name.**
 
-| Jason asks for | Role file | Name |
+| The user asks for | Role file | Name |
 | --- | --- | --- |
 | a helper, hand, generalist, another one | `generalist.md` | `<color>-<n>`: the lowest n ≥ 1 not already a window name |
 | a skeptic, inspector, devil's advocate | `skeptic.md` | `<color>-skeptic` |
 | any other specialty (infra, security, docs…) | `specialist.md` | `<color>-<specialty>`, lowercase, hyphenated |
 
-List the window names in this tmux session:
+List the window names in this tmux session. Run this by itself and read the
+result before you settle the name, read a role file or create anything:
 
 ```sh
 tmux list-windows -t "$TMUX_PANE" -F '#{window_name}'
 ```
 
-If a specialist's name is already a window, stop and ask Jason what he wants
+If a specialist's name is already a window, stop and ask the user what they want
 (a second one, a different name, or the existing one) before creating
 anything.
 
@@ -81,15 +84,18 @@ anything.
 | `{{name}}` | the new member's name |
 | `{{leader}}` | `<color>-leader` |
 | `{{folder}}` | this session's working folder |
-| `{{focus}}` | specialist only: one paragraph, written by you from Jason's request — what this specialty owns, what it watches for, what it leaves to others |
-| `{{flavor}}` | Jason's flavor line, verbatim, if he gave one ("flavor: …"); otherwise empty |
+| `{{focus}}` | specialist only: one paragraph, written by you from the user's request — what this specialty owns, what it watches for, what it leaves to others |
+| `{{flavor}}` | the user's flavor line, verbatim, if they gave one ("flavor: …"); otherwise empty |
 
-Write it to a temp file with the Write tool, never by inlining the text into a
-shell command:
+Make a temp folder for it:
 
 ```sh
-mktemp -t squad-<name>
+mktemp -d -t squad-<name>
 ```
+
+Then write the brief to `brief.md` in that folder with the Write tool. Never
+inline the text into a shell command: quotes, `$` and backticks would be
+mangled.
 
 **3. Launch.** Open a window in this session, in this folder, and type the
 command into its shell. Typing into the shell matters: direnv sets the right
@@ -108,11 +114,11 @@ tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model sonnet \"\$(cat $BR
 tmux list-windows -t "$TMUX_PANE" -F '#{window_name} #{pane_current_command}'
 ```
 
-Tell Jason who joined. The member reports in by message when it has oriented;
+Tell the user who joined. The member reports in by message when it has oriented;
 that check-in is the sign it's ready for work. If the window shows `zsh`
 instead of `claude`, capture the pane (`tmux capture-pane -p -t
-"$SESSION:=$NAME"`) and tell Jason what it says.
+"$SESSION:=$NAME"`) and tell the user what it says.
 
 ## Dismissing
 
-There's no command. Jason closes a member's window himself.
+There's no command. The user closes a member's window.
