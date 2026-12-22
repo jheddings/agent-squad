@@ -8,9 +8,5 @@
     "license": "MIT",
     "homepage": "https://github.com/jheddings/agent-squad",
     "repository": "https://github.com/jheddings/agent-squad",
-    "keywords": [
-        "agents",
-        "tmux",
-        "multi-agent"
-    ]
+    "keywords": ["agents", "tmux", "multi-agent"]
 }
