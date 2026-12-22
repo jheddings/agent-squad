@@ -4,8 +4,9 @@
 
 - `.claude-plugin/`: the plugin manifest and the marketplace manifest.
 - `skills/squad/SKILL.md`: how the leader starts a squad and adds members.
-- `skills/squad/roles/`: the brief each kind of member starts with. `{{placeholders}}`
-  are listed in `SKILL.md`; keep the two in step.
+- `skills/squad/roles/`: the brief each kind of member starts with, sent unedited. The
+  leader adds a short details file, laid out in `SKILL.md`; keep the two in step. Only
+  `leader.md` has a placeholder, `{{color}}`.
 
 ## Conventions
 
@@ -35,6 +36,10 @@ Check that:
 - a second skeptic makes the leader ask first
 - a flavor line with quotes, `$` and backticks arrives intact
 - each new member checks in with the leader
+- "start a squad with a helper and a skeptic" adds both from the one request
+- a requested permission mode reaches the member, and none is passed otherwise
+- a member stuck on a prompt is reported to you, not answered or relaunched
+- two members given changes on different branches each use their own worktree
 
 Members are real agents. Finish with `tmux -L squadtest kill-server`.
 
