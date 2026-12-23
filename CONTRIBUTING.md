@@ -41,6 +41,7 @@ Check that:
   the squadron's folder
 - each new member checks in with the leader
 - "start a squadron with a helper and a skeptic" adds both from the one request
+- "start a full squad" makes the leader ask which members
 - a requested permission mode reaches the member, and none is passed otherwise
 - a member stuck on a prompt is reported to you, not answered or relaunched
 - two members given changes on different branches each use their own worktree
