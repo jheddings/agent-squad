@@ -34,8 +34,11 @@ Check that:
 - `/squadron:deploy` stops when the session isn't named `<color>-leader`, or isn't in
   tmux
 - a helper takes the lowest free number
+- a helper runs on Sonnet; a skeptic and any other specialist run on Opus
 - a second skeptic makes the leader ask first
 - a flavor line with quotes, `$` and backticks arrives intact
+- a member added after the leader's shell has moved to another folder still starts in
+  the squadron's folder
 - each new member checks in with the leader
 - "start a squadron with a helper and a skeptic" adds both from the one request
 - a requested permission mode reaches the member, and none is passed otherwise

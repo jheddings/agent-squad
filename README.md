@@ -9,7 +9,7 @@ with its leader, the agent you work with, and grows only when you ask:
 | ---------- | ---------------------------------------- | ------------------------------ |
 | Leader     | `red-leader`                             | whatever you set with `/model` |
 | Generalist | `red-1`, `red-2`, … (lowest free number) | Sonnet                         |
-| Specialist | `red-skeptic`, `red-infra`, …            | Sonnet                         |
+| Specialist | `red-skeptic`, `red-infra`, …            | Opus                           |
 
 Each member is a window in the leader's tmux session, named after the member. New
 members report in to the leader by cross-session message.
