@@ -23,9 +23,9 @@ Role briefs live in `roles/` next to this file (the skill's base directory).
 
 Run when the user starts the squadron (`/squadron:deploy`, "start a squadron").
 
-**1. Check this session's name.** Make this check your only tool call, and read its
-result before you do anything else. Don't batch it with other calls: not the role file,
-not project files. If the check fails, nothing after it may have run.
+**1. Check this session's name.** Run this check by itself and read its result before
+any other call. Until it passes, change nothing: no window renamed, no file written, no
+member launched. Reads that ran alongside loading this skill are harmless.
 
 ```sh
 p=$$; while [ "$p" -gt 1 ]; do
@@ -73,6 +73,9 @@ then do steps 2 and 3 for each.
 | a helper, hand, generalist, another one      | `generalist.md` | `<color>-<n>`: the lowest n ≥ 1 not already a window name |
 | a skeptic, inspector, devil's advocate       | `skeptic.md`    | `<color>-skeptic`                                         |
 | any other specialty (infra, security, docs…) | `specialist.md` | `<color>-<specialty>`, lowercase, hyphenated              |
+
+If the request doesn't say which members ("a full squad"), ask the user which roles they
+want. Don't infer them from notes or an earlier squadron.
 
 List the window names in this tmux session. Run this by itself and read the result
 before you settle any name, write a brief or create anything:
