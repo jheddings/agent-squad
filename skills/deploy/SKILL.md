@@ -147,7 +147,7 @@ it's past both and still not listed, tell the user it can't be reached.
 Tell the user who launched, and that a member in a prompting mode can stop and wait for
 approval in its own window.
 
-The member's check-in message is the sign it's ready for work. Run `sleep 300` in the
+The member's check-in message is the sign it's ready for work. Run `sleep 120` in the
 background, and stop it once everyone has checked in. If it ends first, look at the
 window of anyone who hasn't. Look right away if a window shows a shell instead of
 `claude`:
