@@ -110,17 +110,19 @@ command: quotes, `$` and backticks would be mangled.
 Leave out the lines that don't apply.
 
 **3. Launch.** Open a window in this session, in the squadron's folder, and type the
-command into its shell. Typing into the shell matters: direnv sets the right Claude
-config for the folder, and tmux sees `claude` as the pane's command. The shell joins the
-role file and the details into one brief.
+command into its shell. Typing into the shell matters: it loads the folder's environment
+first, and tmux sees `claude` as the pane's command. `CONFIG` then puts the member on
+this session's Claude config, whatever the shell loaded: on any other, it can't message
+you. The shell joins the role file and the details into one brief.
 
 ```sh
 SESSION=$(tmux display -p -t "$TMUX_PANE" '#{session_id}')
 NAME=<name>; MODEL=<sonnet for a generalist, opus for a skeptic or specialist>
 ROLE=<role file, full path>; DETAILS=<details file, full path>
 FOLDER='<the squadron folder, same as in the details file>'
+if [ -n "$CLAUDE_CONFIG_DIR" ]; then CONFIG="CLAUDE_CONFIG_DIR='$CLAUDE_CONFIG_DIR'"; else CONFIG="-u CLAUDE_CONFIG_DIR"; fi
 tmux new-window -d -t "$SESSION:" -n "$NAME" -c "$FOLDER"
-tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model $MODEL \"\$(cat '$ROLE' '$DETAILS')\"" Enter
+tmux send-keys -t "$SESSION:=$NAME" "env $CONFIG claude -n $NAME --model $MODEL \"\$(cat '$ROLE' '$DETAILS')\"" Enter
 ```
 
 Members use the user's default permission mode, whatever mode this session is in. If the
@@ -134,8 +136,13 @@ user asks for another, add `--permission-mode <mode>` after `--model $MODEL`
 tmux list-windows -t "$TMUX_PANE" -F '#{window_name} #{pane_current_command}'
 ```
 
-That proves only that the process started. Tell the user who launched, and that a member
-in a prompting mode can stop and wait for approval in its own window.
+That proves only that the process started. Then call ListAgents: a member is listed only
+when messages between you will work. If a window shows `claude` but the member isn't
+listed, look at the window as below. It may still be starting or waiting at a prompt. If
+it's past both and still not listed, tell the user it can't be reached.
+
+Tell the user who launched, and that a member in a prompting mode can stop and wait for
+approval in its own window.
 
 The member's check-in message is the sign it's ready for work. Run `sleep 300` in the
 background, and stop it once everyone has checked in. If it ends first, look at the

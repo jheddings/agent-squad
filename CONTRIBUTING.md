@@ -39,7 +39,9 @@ Check that:
 - a flavor line with quotes, `$` and backticks arrives intact
 - a member added after the leader's shell has moved to another folder still starts in
   the squadron's folder
-- each new member checks in with the leader
+- each new member checks in with the leader, also when the window's shell sets a
+  different `CLAUDE_CONFIG_DIR` from the leader's
+- a member whose leader can't be reached says so once and stops
 - "start a squadron with a helper and a skeptic" adds both from the one request
 - a requested permission mode reaches the member, and none is passed otherwise
 - a member stuck on a prompt is reported to you, not answered or relaunched
