@@ -13,8 +13,9 @@ description: >-
 
 A squadron is a small team of Claude Code agents in one tmux session, one window per
 member, named by a short color. This session is the leader. Generalists are numbered
-(`red-1`, `red-2`), specialists carry their specialty (`red-skeptic`, `red-infra`), and
-every member runs on Sonnet. Members report in to the leader by cross-session message.
+(`red-1`, `red-2`) and run on Sonnet. Specialists, the skeptic included, carry their
+specialty (`red-skeptic`, `red-infra`) and run on Opus. Members report in to the leader
+by cross-session message.
 
 Role briefs live in `roles/` next to this file (the skill's base directory).
 
@@ -31,7 +32,7 @@ p=$$; while [ "$p" -gt 1 ]; do
   [ "$(basename "$(ps -o comm= -p "$p")")" = claude ] && break
   p=$(ps -o ppid= -p "$p" | tr -d ' ')
 done
-jq -r '.name // ""' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sessions/$p.json"
+jq -r '"NAME=\(.name // "")", "FOLDER=\(.cwd)"' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sessions/$p.json"
 echo "TMUX=${TMUX:+yes}"
 ```
 
@@ -42,7 +43,8 @@ echo "TMUX=${TMUX:+yes}"
 - If `TMUX` is not `yes`, stop. Tell the user: "squadron needs tmux: start Claude inside
   a tmux session."
 
-The color is the name without `-leader`.
+The color is the name without `-leader`. `FOLDER` is the squadron's folder: use that
+value for every member, even if your shell has since moved, for example into a worktree.
 
 **2. Name the window.**
 
@@ -96,7 +98,7 @@ command: quotes, `$` and backticks would be mangled.
 - Name: <name>
 - Squadron: <color>
 - Leader: <color>-leader
-- Folder: <this session's working folder>
+- Folder: <the squadron's folder, from the name check>
 - Focus: <specialist only>
 - Flavor: <only if the user gave one>
 ```
@@ -107,20 +109,22 @@ command: quotes, `$` and backticks would be mangled.
 
 Leave out the lines that don't apply.
 
-**3. Launch.** Open a window in this session, in this folder, and type the command into
-its shell. Typing into the shell matters: direnv sets the right Claude config for the
-folder, and tmux sees `claude` as the pane's command. The shell joins the role file and
-the details into one brief.
+**3. Launch.** Open a window in this session, in the squadron's folder, and type the
+command into its shell. Typing into the shell matters: direnv sets the right Claude
+config for the folder, and tmux sees `claude` as the pane's command. The shell joins the
+role file and the details into one brief.
 
 ```sh
 SESSION=$(tmux display -p -t "$TMUX_PANE" '#{session_id}')
-NAME=<name>; ROLE=<role file, full path>; DETAILS=<details file, full path>
-tmux new-window -d -t "$SESSION:" -n "$NAME" -c "$PWD"
-tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model sonnet \"\$(cat '$ROLE' '$DETAILS')\"" Enter
+NAME=<name>; MODEL=<sonnet for a generalist, opus for a skeptic or specialist>
+ROLE=<role file, full path>; DETAILS=<details file, full path>
+FOLDER='<the squadron folder, same as in the details file>'
+tmux new-window -d -t "$SESSION:" -n "$NAME" -c "$FOLDER"
+tmux send-keys -t "$SESSION:=$NAME" "claude -n $NAME --model $MODEL \"\$(cat '$ROLE' '$DETAILS')\"" Enter
 ```
 
 Members use the user's default permission mode, whatever mode this session is in. If the
-user asks for another, add `--permission-mode <mode>` after `--model sonnet`
+user asks for another, add `--permission-mode <mode>` after `--model $MODEL`
 (`claude --help` lists the modes). Never choose one yourself, and use
 `bypassPermissions` only when the user names it.
 
@@ -134,8 +138,9 @@ That proves only that the process started. Tell the user who launched, and that 
 in a prompting mode can stop and wait for approval in its own window.
 
 The member's check-in message is the sign it's ready for work. Run `sleep 300` in the
-background; when it ends, look at the window of anyone who hasn't checked in. Look right
-away if a window shows a shell instead of `claude`:
+background, and stop it once everyone has checked in. If it ends first, look at the
+window of anyone who hasn't. Look right away if a window shows a shell instead of
+`claude`:
 
 ```sh
 tmux capture-pane -p -t "$(tmux display -p -t "$TMUX_PANE" '#{session_id}'):=<name>"
